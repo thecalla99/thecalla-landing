@@ -114,10 +114,44 @@ h1{font-size:clamp(51px,5.14vw,108px);line-height:1.36;margin:.31em 0 .34em}
 .experience-head h2+p,.report h2+p{margin-top:1em;font-size:1.07em}
 .experience-head h2{font-size:clamp(36px,3.85vw,78px)}
 .experience-head h2+p{max-width:25em;line-height:1.75}
-.numbers{display:flex;align-items:center;justify-content:space-between}
-.numbers div{display:flex;align-items:center;flex-direction:column-reverse}
-.numbers dt{font-size:clamp(12px,.84vw,16px);text-transform:uppercase;font-weight:500;letter-spacing:.18em}
-.numbers dd{font:400 clamp(80px,8.7vw,155px)/1 var(--roman);letter-spacing:-.05em;margin-bottom:.2em}
+/* 14 days — the caption and numeral stay fixed. */
+.numbers{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;
+ width:110%;justify-self:end;align-self:center
+}
+.numbers > div{
+ position:relative;container-type:inline-size;aspect-ratio:1;
+ display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;
+ min-width:0;--ring-delay:0s
+}
+.numbers > div:nth-child(2){--ring-delay:.18s}
+.numbers > div:nth-child(3){--ring-delay:.36s}
+/* One square per circle. 1cqi = 1% of its outside diameter. */
+.numbers dt{
+ font-size:12cqi;white-space:nowrap;text-transform:uppercase;
+ font-weight:500;letter-spacing:.18em;padding-left:.18em;line-height:.71
+}
+.numbers dd{
+ font:400 38cqi/.65 var(--roman);font-variant-numeric:lining-nums;
+ letter-spacing:-.05em;padding-right:.05em;margin-bottom:4cqi
+}
+/* The SVG path diameter is 98 of 100 units. Reserve 1.2% for the stroke. */
+.ritual-ring{
+ --ring-scale:calc(98.8 / 98);
+ position:absolute;inset:calc(50% - 50% * var(--ring-scale));
+ width:calc(100% * var(--ring-scale));height:calc(100% * var(--ring-scale));
+ fill:none;pointer-events:none
+}
+.ritual-ring circle,.ritual-ring path{stroke-width:calc(1.2px / var(--ring-scale))}
+.ritual-ring circle{stroke:#d8d4cc}
+.ritual-ring path{stroke:var(--ink);stroke-linecap:round}
+@keyframes calla-arc{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ .numbers[data-rings] .ritual-ring path{stroke-dasharray:1 2;stroke-dashoffset:1.01}
+ .numbers[data-rings="draw"] .ritual-ring path{
+  animation:calla-arc 1.9s cubic-bezier(.42,0,.24,1) var(--ring-delay) both
+ }
+}
 .ritual ol{list-style:none;counter-reset:steps;padding:0}
 .ritual li{counter-increment:steps;position:relative;padding-left:clamp(46px,4vw,80px);max-width:29em}
 .ritual li+li{margin-top:clamp(23px,2.1vw,46px)}
@@ -293,9 +327,7 @@ html:has(#certificate[open]){overflow:hidden;scrollbar-gutter:stable}
  .experience-head h2+p,.report h2+p{font-size:16px;margin-top:.8em}
  .experience-head h2{font-size:clamp(30px,8.55vw,42px)}
  .experience-head h2+p{max-width:24em}
- .numbers{justify-content:space-around}
- .numbers dd{font-size:clamp(70px,19vw,96px);margin-bottom:.16em}
- .numbers dt{font-size:12px}
+ .numbers{width:calc(92% / .86);max-width:560px;gap:2%}
  .experience-head{margin-bottom:36px}
  .ritual{gap:32px}
  .ritual figure,#program figure{width:calc(100% / .86);margin-inline:calc(-7% / .86);height:auto;min-height:0}

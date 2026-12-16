@@ -42,3 +42,29 @@
   },{rootMargin:'0px 0px 5% 0px'});
   for(const el of document.querySelectorAll('.reveal')) observer.observe(el);
 })();
+
+// Each half starts at six o’clock. The base SVG is complete without JavaScript.
+(() => {
+  const group = document.querySelector('#experience .numbers');
+  if (!group || !('IntersectionObserver' in window)) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) return;
+
+  const last = group.querySelector('div:last-child path:last-child');
+  function finish() {
+    observer.disconnect();
+    group.removeAttribute('data-rings');
+    last.removeEventListener('animationend', finish);
+    reduce.removeEventListener('change', finish);
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .25)) return;
+    observer.disconnect();
+    group.dataset.rings = 'draw';
+  }, {threshold: .25});
+
+  group.dataset.rings = 'ready';
+  last.addEventListener('animationend', finish);
+  reduce.addEventListener('change', finish);
+  observer.observe(group);
+})();
