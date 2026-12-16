@@ -128,12 +128,12 @@ h1{font-size:clamp(51px,5.14vw,108px);line-height:1.36;margin:.31em 0 .34em}
 .numbers > div:nth-child(3){--ring-delay:.36s}
 /* One square per circle. 1cqi = 1% of its outside diameter. */
 .numbers dt{
- font-size:12cqi;white-space:nowrap;text-transform:uppercase;
- font-weight:500;letter-spacing:.18em;padding-left:.18em;line-height:.71
+ font:400 8.5cqi/1.05 var(--roman);white-space:nowrap;text-transform:none;
+ letter-spacing:.035em;padding-left:.035em
 }
 .numbers dd{
- font:400 38cqi/.65 var(--roman);font-variant-numeric:lining-nums;
- letter-spacing:-.05em;padding-right:.05em;margin-bottom:4cqi
+ font:400 32cqi/.85 var(--roman);font-variant-numeric:lining-nums;
+ letter-spacing:-.05em;padding-right:.05em;margin-bottom:6cqi
 }
 /* The SVG path diameter is 98 of 100 units. Reserve 1.2% for the stroke. */
 .ritual-ring{
